@@ -1,0 +1,28 @@
+[
+  {
+    "id": "demo",
+    "title": "مشروع تجريبي",
+    "titleEn": "Demo project",
+    "year": "2026",
+    "field": "مثال",
+    "tags": [
+      "Flutter",
+      "Firebase",
+      "ESP32"
+    ],
+    "summary": "مشروع وهمي حتى تشوف شكل الصفحة. بدّله من لوحة الإدارة.",
+    "description": "هذا مشروع وهمي حتى يبين شكل صفحة المشاريع.\n\nمن لوحة الإدارة تكدر تعدله أو تحذفه، وتضيف مشاريعكم الحقيقية ويا الفيديو والصور والشرح.",
+    "cover": "",
+    "images": [],
+    "video": {
+      "src": "",
+      "poster": ""
+    },
+    "links": [],
+    "createdAt": "2026-12-11T10:00:00.000Z",
+    "updatedAt": "2026-12-11T10:00:00.000Z",
+    "fieldEn": "Example",
+    "summaryEn": "A demo project so you can see how this page looks. Replace it from the admin panel.",
+    "descriptionEn": "This is a demo project that shows how the projects page looks.\n\nFrom the admin panel you can edit or delete it, and add your real projects with video, pictures and a full description."
+  }
+]

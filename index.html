@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETN — Rise above</title>
+<meta name="description" content="ETN — فريق برمجي من خمسة مهندسين. ويب · موبايل · ذكاء اصطناعي · أنظمة مدمجة. أعلى من النسر">
+<meta name="theme-color" content="#14173D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ETN — Rise above">
+<meta property="og:description" content="فريق برمجي من خمسة مهندسين في جامعة الكفيل. أعلى من النسر">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%232A3BA8'/%3E%3Cpath d='M26 72 L48 32 L70 72' fill='none' stroke='%23fff' stroke-width='13' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='15' r='6' fill='%23E8B04A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/etn.css">
+<link rel="stylesheet" href="css/etn-extra.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body data-static class="page-home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="etn-icon" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#2A3BA8"/><path d="M26 72 48 32 70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="15" r="6" fill="#E8B04A"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+</svg>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><span class="ring"></span><span class="dot"></span></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ============================================================ intro -->
+<div id="intro" role="presentation">
+  <i class="bar t"></i><i class="bar b"></i>
+  <button id="skip">SKIP ›</button>
+  <div class="center">
+    <svg viewBox="0 0 309.8 144" aria-label="ETN">
+      <g transform="translate(24 24)">
+        <rect class="i-frame" width="96" height="96" rx="22" fill="#2A3BA8"/>
+        <path class="i-peak" d="M26 72 L48 32 L70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle class="i-dot" cx="48" cy="15" r="6" fill="#E8B04A"/>
+        <g transform="translate(124 22) scale(0.65)">
+          <path class="i-word" d="M48 8 H8 V72 H48 M8 40 H40 M80 8 H128 M104 8 V72 M160 72 V8 L204 72 V8" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+    <div class="tag">Rise above</div>
+  </div>
+  <div class="meta">KISH · 32.54°N 44.60°E · c. 2500 BC → 2026</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" id="brand" href="index.html#hero" aria-label="ETN">
+    <svg viewBox="0 0 309.8 144"><g transform="translate(24 24)"><rect width="96" height="96" rx="22" fill="#2A3BA8"/><path d="M26 72 L48 32 L70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="15" r="6" fill="#E8B04A"/><g transform="translate(124 22) scale(0.65)"><path d="M48 8 H8 V72 H48 M8 40 H40 M80 8 H128 M104 8 V72 M160 72 V8 L204 72 V8" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+  </a>
+  <ul>
+    <li><a href="index.html#about" data-hover>من نحن</a></li>
+    <li><a href="index.html#story" data-hover>الحكاية</a></li>
+    <li><a href="identity.html" data-hover>الهوية</a></li>
+    <li><a href="index.html#build" data-hover>ماذا نبني</a></li>
+    <li><a href="index.html#projects" data-hover>المشاريع</a></li>
+    <li><a href="index.html#research" data-hover>البحوث</a></li>
+    <li><a href="index.html#team" data-hover>الفريق</a></li>
+  </ul>
+  <div class="nav-end">
+    <button class="lang-btn" id="lang-toggle" type="button" data-hover aria-label="Switch to English" lang="en">EN</button>
+    <a class="cta" href="index.html#contact" data-hover>CONTACT ↗</a>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ hero -->
+<section id="hero">
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Rise above"><span class="line"><span>Rise</span></span><span class="line"><span>above</span></span></h1>
+      <div class="ar-title" data-reveal>أعلى من <b>النسر</b></div>
+      <p class="lede" data-reveal data-c="hero.lede">فريق برمجي من خمسة مهندسين، ومسار واحد نحو الأعلى. نبني تطبيقات ومنصات ونماذج ذكاء اصطناعي وأنظمة مدمجة تشتغل فعلاً.</p>
+      <div class="tags" data-reveal><span class="tagpill gold">SOFTWARE</span><span class="tagpill">AI</span><span class="tagpill">EMBEDDED</span><span class="tagpill">WEB · MOBILE</span></div>
+      <div class="btns" data-reveal>
+        <a class="btn primary magnet" href="#story" data-hover><span data-c="hero.button1">شاهد الحكاية</span> <span class="arr">←</span></a>
+        <a class="btn magnet" href="#projects" data-hover><span data-c="hero.button2">مشاريعنا</span></a>
+      </div>
+    </div>
+    <svg class="ascend" viewBox="0 0 400 440" aria-hidden="true">
+      <defs><radialGradient id="halo"><stop offset="0" stop-color="#E8B04A" stop-opacity=".35"/><stop offset="1" stop-color="#E8B04A" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="200" cy="64" r="120" fill="url(#halo)" class="halo"/>
+      <path class="peak p3" d="M70 420 L200 210 L330 420" fill="none" stroke="#5B5F80" stroke-opacity=".35" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="peak p2" d="M70 370 L200 160 L330 370" fill="none" stroke="#C9CCE8" stroke-opacity=".45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="peak p1" d="M70 320 L200 110 L330 320" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="rider" cx="200" cy="62" r="17" fill="#E8B04A"/>
+    </svg>
+  </div>
+  <div class="meta-row"><span>AL-KAFEEL UNIVERSITY · IRAQ</span><span class="scroll-cue"><i></i>SCROLL</span><span>EST. 2026</span></div>
+</section>
+
+<!-- ============================================================ about -->
+<section id="about">
+  <div class="wrap">
+    <span class="kicker">01 · WHO WE ARE</span>
+    <p class="statement" id="statement" data-c="about.statement" data-rich>خمسة مهندسين، ومسار واحد <strong>نحو الأعلى</strong>. نعمل على كل ما يمكن برمجته، ونربط البرمجيات بالعالم الحقيقي.</p>
+    <div class="cols">
+      <p data-reveal data-c="about.p1">ETN فريق برمجي من خمسة طلاب في المرحلة الثانية، قسم هندسة تقنيات الحاسوب، كلية الهندسة التقنية، جامعة الكفيل. نشتغل على تطبيقات الموبايل، ومنصات الويب، ونماذج الذكاء الاصطناعي، والأنظمة المدمجة.</p>
+      <p data-reveal data-c="about.p2">نشارك في المسابقات والهاكاثون والمعارض. وهدفنا أن نصبح خلال سنتين فريقاً وشركة معروفة. قصير، محدد، واثق: نقول ماذا بنينا، وماذا يفعل.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><b data-count="5" data-c="about.stat1.num">5</b><span data-c="about.stat1.label">مهندسين بفريق واحد</span></div>
+      <div class="stat" data-reveal><b data-count="4" data-c="about.stat2.num">4</b><span data-c="about.stat2.label">مجالات: ويب · موبايل · AI · Embedded</span></div>
+      <div class="stat" data-reveal><b><span data-count="4000" data-c="about.stat3.num">4000</span><sup>+</sup></b><span data-c="about.stat3.label">سنة عمر الحكاية اللي ألهمتنا</span></div>
+      <div class="stat" data-reveal><b data-count="2" data-c="about.stat4.num">2</b><span data-c="about.stat4.label">سنتين للهدف: فريق وشركة معروفة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ story -->
+<section id="story" aria-labelledby="story-title">
+  <div class="story-stage" id="stage" aria-hidden="true">
+    <canvas id="sky"></canvas>
+    <i class="film-letterbox t"></i><i class="film-letterbox b"></i>
+    <div class="film-rail" id="rail">
+      <div class="r"><i></i>01 KISH</div><div class="r"><i></i>02 THE EAGLE</div><div class="r"><i></i>03 FLIGHT</div><div class="r"><i></i>04 EARTH</div><div class="r"><i></i>05 CLAY</div>
+    </div>
+  </div>
+  <div class="story-flow">
+    <div class="story-open">
+      <span class="kicker">02 · THE STORY · الحكاية</span>
+      <h2 id="story-title" data-c="story.title">حكاية الملك الذي صعد على النسر</h2>
+      <p class="lede" data-c="story.lede">قبل أكثر من أربعة آلاف سنة، في مدينة عراقية اسمها كيش، حاول ملكٌ أن يصل إلى السماء. انزل، والنسر يحكيلك.</p>
+    </div>
+      <article class="tale" id="chapter-1" aria-labelledby="c1">
+        <div class="tale-text">
+          <div class="num">1/5 · KISH</div>
+        <h3 id="c1" data-c="story.c1.title">ملكٌ في كيش</h3>
+        <p data-c="story.c1.p1" data-rich>كيش من أقدم مدن بلاد الرافدين، قرب بابل في وسط العراق. تذكر قائمة الملوك السومرية من أوائل ملوكها رجلاً اسمه إيتانا، وتصفه بعبارة قصيرة: <strong>«الذي صعد إلى السماء»</strong>.</p>
+        <p data-c="story.c1.p2" data-rich>كان يحكم مدينة عامرة بالأسوار والنخيل، لكنه أراد شيئاً لم يبلغه أحد قبله. شخص يملك ما يكفيه، ومع ذلك ينظر إلى الأعلى.</p>
+        <div class="tale-pics">
+          <figure class="pic pic-wide">
+            <img data-src="story.c1.img1" data-alt="story.c1.cap1" src="img/kish.jpg" width="1920" height="1440" alt="بقايا زقورة مدينة كيش في تل الأحيمر، محافظة بابل" loading="lazy">
+            <figcaption data-c="story.c1.cap1">زقورة كيش اليوم، تل الأحيمر في بابل.</figcaption>
+          </figure>
+          <figure class="pic pic-tall">
+            <img data-src="story.c1.img2" data-alt="story.c1.cap2" src="img/king-list.jpg" width="1814" height="2617" alt="منشور طيني مكتوب بالمسمارية يحمل قائمة الملوك السومرية" loading="lazy">
+            <figcaption data-c="story.c1.cap2">قائمة الملوك السومرية، وفيها اسم إيتانا.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </article>
+      <article class="tale" id="chapter-2" aria-labelledby="c2">
+        <div class="tale-text">
+          <div class="num">2/5 · THE EAGLE</div>
+        <h3 id="c2" data-c="story.c2.title">النسر في الحفرة</h3>
+        <p data-c="story.c2.p1" data-rich>تحكي الألواح أن نسراً عظيماً سقط في حفرة عميقة، تكسّر ريشه وعجز عن الطيران. مرّ به إيتانا فأنزل إليه حبلاً وأخرجه، ثم اعتنى به حتى عادت إليه قوته.</p>
+        <p data-c="story.c2.p2" data-rich>من هنا بدأ العهد بينهما. <strong>القوة التي أنقذها إيتانا هي نفسها التي ستحمله.</strong> في الفريق نرى المعنى ذاته: كل مهارة نبنيها اليوم في أحدنا، هي ما سيرفعنا جميعاً غداً.</p>
+        </div>
+      </article>
+      <article class="tale" id="chapter-3" aria-labelledby="c3">
+        <div class="tale-text">
+          <div class="num">3/5 · FLIGHT</div>
+        <h3 id="c3" data-c="story.c3.title">الطيران</h3>
+        <p data-c="story.c3.p1" data-rich>ركب إيتانا على ظهر النسر، وارتفعا معاً فوق المدينة والغيوم. هذه من أقدم المحاولات المكتوبة في تاريخ البشر لتخيّل الطيران، وسبقت حكاية إيكاروس اليونانية بقرون طويلة.</p>
+        <p data-c="story.c3.p2" data-rich>لاحظ الترتيب: النسر في الأسفل، وإيتانا في الأعلى. <strong>القوة تحمل، والطموح يقود.</strong> هذا الترتيب نفسه هو شعارنا: خط أبيض عريض، وفوقه نقطة ذهبية لا تلمسه أبداً.</p>
+        </div>
+      </article>
+      <article class="tale" id="chapter-4" aria-labelledby="c4">
+        <div class="tale-text">
+          <div class="num">4/5 · EARTH</div>
+        <h3 id="c4" data-c="story.c4.title">الأرض تصغر</h3>
+        <p data-c="story.c4.p1" data-rich>كلما ارتفعا، طلب النسر من إيتانا أن ينظر إلى الأسفل. في المرة الأولى بدت الأرض كبستان صغير، والبحر كحوض ماء. ثم صغرت أكثر. وفي النهاية لم تعد عيناه تجدان الأرض ولا البحر.</p>
+        <p data-c="story.c4.p2" data-rich>ثلاث نظرات إلى الأسفل. لهذا ترى تحت القمة في رسوماتنا قمماً باهتة، كل واحدة أخفّ من التي فوقها.</p>
+        </div>
+      </article>
+      <article class="tale" id="chapter-5" aria-labelledby="c5">
+        <div class="tale-text">
+          <div class="num">5/5 · CLAY</div>
+        <h3 id="c5" data-c="story.c5.title">حكاية مطبوعة على الطين</h3>
+        <p data-c="story.c5.p1" data-rich>نقش العراقيون القدماء مشهد إيتانا على النسر على الأختام الأسطوانية في العصر الأكدي. الختم حجر صغير محفور، يُدحرج على الطين الطري فيطبع المشهد مرة بعد مرة، قبل اختراع الطباعة بآلاف السنين.</p>
+        <p data-c="story.c5.p2" data-rich>نهاية القصة ضاعت مع الألواح المكسورة، لكن قائمة الملوك تذكر أن ابنه «باليخ» حكم من بعده.</p>
+        <div class="tale-pics">
+          <figure class="pic pic-wide">
+            <img data-src="story.c5.img1" data-alt="story.c5.cap1" src="img/seal-lapis.jpg" width="1920" height="836" alt="ختم أسطواني من حجر اللازورد وبجانبه طبعته على الطين تُظهر أسطورة إيتانا" loading="lazy">
+            <figcaption data-c="story.c5.cap1">ختم من اللازورد وطبعته: أسطورة إيتانا.</figcaption>
+          </figure>
+          <figure class="pic pic-wide">
+            <img data-src="story.c5.img2" data-alt="story.c5.cap2" src="img/seal-akkadian.jpg" width="1920" height="1054" alt="ختم أسطواني أكدي وطبعته تُظهر إيتانا على ظهر النسر" loading="lazy">
+            <figcaption data-c="story.c5.cap2">ختم أكدي: إيتانا على ظهر النسر.</figcaption>
+          </figure>
+        </div>
+        </div>
+      </article>
+  </div>
+</section>
+
+<!-- ============================================================ identity door -->
+<section id="identity-door">
+  <div class="wrap door">
+    <div class="door-copy">
+      <span class="kicker">03 · THE IDENTITY · الهوية</span>
+      <h2 data-reveal data-c="door.title">من الحكاية<br>إلى الهوية</h2>
+      <p class="lede" data-reveal data-c="door.lede">كل شي بالقصة صار شكلاً بشعارنا: النسر صار القمة، وإيتانا صار النقطة الذهبية، والختم صار نمط الشيفرون. الهوية إلها عالم خاص، ادخل إله.</p>
+      <div class="btns" data-reveal><a class="btn primary magnet door-go" href="identity.html" data-hover><span data-c="door.button">ادخل عالم الهوية</span> <span class="arr">←</span></a></div>
+    </div>
+    <a class="door-art door-go" href="identity.html" aria-label="ادخل عالم الهوية" data-hover>
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#2A3BA8"/><path d="M26 72 48 32 70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="15" r="6" fill="#E8B04A"/></svg>
+      <ul class="door-map">
+        <li><b>النسر</b><i></i><span>القمة</span></li>
+        <li><b>إيتانا</b><i></i><span>النقطة الذهبية</span></li>
+        <li><b>السماوات الثلاث</b><i></i><span>خطوط الصعود</span></li>
+        <li><b>طبعة الختم</b><i></i><span>نمط الشيفرون</span></li>
+      </ul>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ what we build -->
+<section id="build">
+  <div class="chevrons" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kicker">04 · WHAT WE BUILD</span>
+    <h2 style="margin-top:22px" data-reveal data-c="build.title">كل ما يمكن برمجته.</h2>
+    <p class="lede" style="margin-top:18px" data-reveal data-c="build.lede">من شاشة الموبايل إلى الحساس على اللوحة الإلكترونية. الأرقام أقوى من الصفات، والمثال أقوى من الوعد.</p>
+    <div class="cards">
+      <article class="card tilt" data-reveal data-hover>
+        <span class="idx">01</span>
+        <svg class="glyph" viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="52" rx="9" fill="none" stroke="#C9CCE8" stroke-width="3.5"/><path d="M24 40 L32 26 L40 40" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="18" r="3" fill="#E8B04A"/></svg>
+        <div class="en-sub">WEB · MOBILE</div>
+        <h3 data-c="build.card1.title">تطبيقات ومنصات</h3>
+        <p data-c="build.card1.text">تطبيقات موبايل ومواقع ومنصات ويب، من الفكرة لحد ما تنزل للمستخدم.</p>
+        <div class="stack"><span>Flutter</span><span>Firebase</span><span>Web</span></div>
+      </article>
+      <article class="card tilt" data-reveal data-hover>
+        <span class="idx">02</span>
+        <svg class="glyph" viewBox="0 0 64 64"><g stroke="#C9CCE8" stroke-width="2.4" opacity=".7"><path d="M12 18 L32 32 L52 18"/><path d="M12 46 L32 32 L52 46"/><path d="M12 18 V46"/><path d="M52 18 V46"/></g><circle cx="12" cy="18" r="5" fill="#2A3BA8"/><circle cx="12" cy="46" r="5" fill="#2A3BA8"/><circle cx="52" cy="18" r="5" fill="#2A3BA8"/><circle cx="52" cy="46" r="5" fill="#2A3BA8"/><circle cx="32" cy="32" r="7" fill="#E8B04A"/></svg>
+        <div class="en-sub">ARTIFICIAL INTELLIGENCE</div>
+        <h3 data-c="build.card2.title">ذكاء اصطناعي</h3>
+        <p data-c="build.card2.text">نماذج تتعلم من البيانات وتشتغل داخل تطبيقات حقيقية، مو بس عرض.</p>
+        <div class="stack"><span>Python</span><span>Models</span><span>Data</span></div>
+      </article>
+      <article class="card tilt" data-reveal data-hover>
+        <span class="idx">03</span>
+        <svg class="glyph" viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="6" fill="none" stroke="#C9CCE8" stroke-width="3.5"/><g stroke="#C9CCE8" stroke-width="3" stroke-linecap="round"><path d="M24 8 v8 M32 8 v8 M40 8 v8 M24 48 v8 M32 48 v8 M40 48 v8 M8 24 h8 M8 32 h8 M8 40 h8 M48 24 h8 M48 32 h8 M48 40 h8"/></g><path d="M26 40 L32 28 L38 40" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="2.6" fill="#E8B04A"/></svg>
+        <div class="en-sub">EMBEDDED · IoT</div>
+        <h3 data-c="build.card3.title">أنظمة مدمجة</h3>
+        <p data-c="build.card3.text">برمجيات تربط الحساسات والدوائر بالعالم الحقيقي: حضور، تحكم، مراقبة.</p>
+        <div class="stack"><span>ESP32</span><span>Sensors</span><span>NFC</span></div>
+      </article>
+      <article class="card tilt" data-reveal data-hover>
+        <span class="idx">04</span>
+        <svg class="glyph" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 22 L12 32 L22 42" stroke="#C9CCE8" stroke-width="3.6"/><path d="M42 22 L52 32 L42 42" stroke="#C9CCE8" stroke-width="3.6"/><path d="M27 42 L32 24 L37 42" stroke="#fff" stroke-width="4"/></g><circle cx="32" cy="16" r="3" fill="#E8B04A"/></svg>
+        <div class="en-sub">SOFTWARE · HACKATHONS</div>
+        <h3 data-c="build.card4.title">برمجيات وهاكاثون</h3>
+        <p data-c="build.card4.text">نشارك بالمسابقات والمعارض، ونسلّم أنظمة تشتغل بوقت قصير.</p>
+        <div class="stack"><span>48h builds</span><span>Demos</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ projects -->
+<section id="projects">
+  <div class="pin">
+    <div class="wrap head">
+      <div><span class="kicker">05 · PROJECTS · المشاريع</span><h2 style="margin-top:20px" data-c="projects.title">نقول ماذا بنينا،<br>وماذا يفعل.</h2></div>
+      <p class="lede" style="max-width:380px" data-c="projects.lede">انزل ويتحرك الشريط. اضغط على أي مشروع حتى تشوف الفيديو والصور والشرح.</p>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- ============================================================ research -->
+<section id="research">
+  <div class="wrap">
+    <span class="kicker">06 · RESEARCH · البحوث</span>
+    <div class="research-head">
+      <h2 style="margin-top:22px" data-reveal data-c="research.title">البحوث العلمية</h2>
+      <p class="lede" data-reveal data-c="research.lede">ما نبنيه، نكتب عنه. أوراقنا البحثية ومشاركاتنا بالمؤتمرات والمجلات.</p>
+    </div>
+    <ol class="papers" id="papers"></ol>
+  </div>
+</section>
+
+<!-- ============================================================ team -->
+<section id="team">
+  <div class="wrap">
+    <span class="kicker">07 · THE TEAM · الفريق</span>
+    <div class="grid2">
+      <div>
+        <h2 data-reveal data-c="team.title">خمس نقاط،<br>خمسة أعضاء.</h2>
+        <p class="lede" style="margin-top:22px" data-reveal data-c="team.lede" data-rich>والنقطة الذهبية؟ <strong>الهدف</strong>. نحن القمة اللي تحمل، وهو الراكب اللي نرفعه. مرّر على النجوم.</p>
+        <div class="member-card" id="member"><b>ETN</b><span>هندسة تقنيات الحاسوب · جامعة الكفيل</span></div>
+      </div>
+      <svg class="constel" id="constel" viewBox="0 0 600 460" aria-label="الفريق: خمسة أعضاء والهدف"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ voice -->
+<section id="voice" aria-label="طريقة كلامنا">
+  <div class="marquee" id="marquee"></div>
+</section>
+
+<!-- ============================================================ finale -->
+<section id="contact">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kicker">08 · CONTACT · تواصل</span>
+    <span class="riser" aria-hidden="true"></span>
+    <div class="final" style="margin-top:14px" aria-label="Rise above">Rise above</div>
+    <div class="ar">أعلى من النسر</div>
+    <p class="lede" style="margin:22px auto 0" data-c="contact.lede">مشروع، مسابقة، تعاون، أو بس فكرة تريد تبنيها؟ راسلنا.</p>
+    <div class="links">
+      <a class="social big magnet" data-href="contact.instagram" href="https://instagram.com/etn.team" target="_blank" rel="noopener" aria-label="إنستغرام" data-hover><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      <a class="social big magnet" data-href="contact.github" href="https://github.com/etn-team" target="_blank" rel="noopener" aria-label="جيت هب" data-hover><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg viewBox="0 0 309.8 144" aria-label="ETN"><g transform="translate(24 24)"><rect width="96" height="96" rx="22" fill="#2A3BA8"/><path d="M26 72 L48 32 L70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="15" r="6" fill="#E8B04A"/><g transform="translate(124 22) scale(0.65)"><path d="M48 8 H8 V72 H48 M8 40 H40 M80 8 H128 M104 8 V72 M160 72 V8 L204 72 V8" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+    <span data-c="foot.text">قسم هندسة تقنيات الحاسوب · كلية الهندسة التقنية · جامعة الكفيل</span>
+    <nav class="foot-links" aria-label="روابط"><a href="index.html#story">الحكاية</a><a href="identity.html">الهوية</a><a href="index.html#projects">المشاريع</a><a href="index.html#research">البحوث</a><a href="index.html#team">الفريق</a></nav>
+    <span class="foot-end">
+      <a class="social" data-href="contact.instagram" href="https://instagram.com/etn.team" target="_blank" rel="noopener" aria-label="إنستغرام" data-hover><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      <a class="social" data-href="contact.github" href="https://github.com/etn-team" target="_blank" rel="noopener" aria-label="جيت هب" data-hover><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+      <span class="mono" style="font-size:12px">© 2026 ETN</span>
+    </span>
+  </div>
+</footer>
+
+<dialog class="pd" id="project-dialog" aria-labelledby="pd-title" data-lenis-prevent>
+  <div class="pd-inner">
+    <button class="pd-close" type="button" data-close aria-label="إغلاق">إغلاق</button>
+    <div id="pd-body"></div>
+  </div>
+</dialog>
+<div id="admin-root"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
