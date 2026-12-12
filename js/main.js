@@ -1,6 +1,6 @@
 // ETN site: the new design's motion, our story with the 3D eagle, and content from the admin panel.
-import { esc, extractDefaults, applyContent } from './content.js';
-import { EN, TEXT, UI } from './i18n.js';
+import { esc, extractDefaults, applyContent } from './content.js?v=mxkhkx0g';
+import { EN, TEXT, UI } from './i18n.js?v=mxkhkx0g';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -240,7 +240,7 @@ $('#brand')?.addEventListener('click', e => {
   taps = taps.filter(t => now - t < 2500);
   taps.push(now);
   clearTimeout(tapTimer);
-  if (taps.length >= 5 && !document.body.hasAttribute('data-static')) { taps = []; import('./admin.js').then(m => m.openAdmin()); return; }
+  if (taps.length >= 5) { taps = []; import('./admin.js?v=mxkhkx0g').then(m => m.openAdmin()); return; }
   // a single tap still works as a normal link, once the taps stop
   tapTimer = setTimeout(() => {
     if (taps.length !== 1) { taps = []; return; }
@@ -373,7 +373,7 @@ function onStoryScroll() {
   if (inView && !introPlayed && r.top < innerHeight * .5) { introPlayed = true; sky.restartIntro(); }
 }
 if ($('#sky')) {
-  import('./eagle.js').then(m => { sky = m.createSky($('#sky')); onStoryScroll(); })
+  import('./eagle.js?v=mxkhkx0g').then(m => { sky = m.createSky($('#sky')); onStoryScroll(); })
     .catch(() => { $('#stage')?.classList.add('no-webgl'); });
   addEventListener('scroll', onStoryScroll, { passive: true });
   addEventListener('resize', onStoryScroll);

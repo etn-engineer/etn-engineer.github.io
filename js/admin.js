@@ -5,12 +5,12 @@ let root, token = sessionStorage.getItem(KEY) || '', projects = [], lastFocus = 
 // on the published site there is no server: saves go to the GitHub repository instead
 const CLOUD = document.body.hasAttribute('data-static');
 let cloud = null;
-const cloudReady = () => cloud ? Promise.resolve(cloud) : import('./cloud.js').then(m => (cloud = m));
+const cloudReady = () => cloud ? Promise.resolve(cloud) : import('./cloud.js?v=mxkhkx0g').then(m => (cloud = m));
 
 function css() {
   if (document.getElementById('admin-css')) return;
   const l = document.createElement('link');
-  l.id = 'admin-css'; l.rel = 'stylesheet'; l.href = 'css/admin.css';
+  l.id = 'admin-css'; l.rel = 'stylesheet'; l.href = 'css/admin.css?v=mxkhkx0g';
   document.head.appendChild(l);
 }
 
@@ -440,12 +440,12 @@ async function showContent(note = '', lang = 'ar') {
   // defaults come from both pages, so every field starts from what the site says now
   let D = { ...(window.__etnDefaults || {}) };
   try {
-    const { extractDefaults } = await import('./content.js');
+    const { extractDefaults } = await import('./content.js?v=mxkhkx0g');
     const other = /identity/.test(location.pathname) ? 'index.html' : 'identity.html';
     const html = await (await fetch(other, { cache: 'no-store' })).text();
     D = { ...extractDefaults(new DOMParser().parseFromString(html, 'text/html')), ...D };
   } catch {}
-  const { EN } = await import('./i18n.js');
+  const { EN } = await import('./i18n.js?v=mxkhkx0g');
   const P = lang === 'en' ? 'en.' : '';
   const DL = lang === 'en' ? EN : D;
   const val = k => (P + k in saved ? saved[P + k] : DL[k]) ?? '';

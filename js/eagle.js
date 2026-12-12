@@ -1,7 +1,7 @@
 // The sky, the eagle and the five scenes of the Etana story, driven by scroll.
 import * as THREE from 'three';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
-import { buildEagle } from './eagle-model.js';
+import { buildEagle } from './eagle-model.js?v=mxkhkx0g';
 import { EffectComposer } from '../vendor/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from '../vendor/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/jsm/postprocessing/UnrealBloomPass.js';
