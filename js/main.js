@@ -220,7 +220,7 @@ if (finePointer && !reduce) {
 
 /* ---------------------------------------------------------------- nav, progress */
 const nav = $('#nav'), prog = $('#progress');
-const links = $$('.nav ul a').filter(a => a.hash && a.pathname === location.pathname);
+const links = [];
 function onScrollNav() {
   const max = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (scrollY / Math.max(1, max) * 100) + '%';
@@ -251,6 +251,8 @@ $('#brand')?.addEventListener('click', e => {
 });
 
 /* ---------------------------------------------------------------- a soft veil between the two pages */
+const pagePath = p => p.replace(/index\.html$/, '');
+const samePage = url => pagePath(url.pathname) === pagePath(location.pathname);
 const veil = $('#veil');
 function goTo(href, parch) {
   veil?.classList.toggle('parch', !!parch);
@@ -261,7 +263,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
   if (!a || a.id === 'brand' || e.defaultPrevented || e.metaKey || e.ctrlKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || url.pathname === location.pathname) return;
+  if (url.origin !== location.origin || samePage(url)) return;
   e.preventDefault();
   goTo(url.href, /identity\.html$/.test(url.pathname));
 });
@@ -397,7 +399,7 @@ function runMotion() {
     gsap.ticker.lagSmoothing(0);
     $$('a[href*="#"]').forEach(a => a.addEventListener('click', e => {
       const url = new URL(a.href, location.href);
-      if (url.pathname !== location.pathname || !url.hash) return;
+      if (!samePage(url) || !url.hash) return;
       const t = $(url.hash);
       if (t) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.8 }); }
     }));
@@ -557,3 +559,27 @@ function runMotion() {
     });
   }, 3500);
 }
+
+/* ---------------------------------------------------------------- the three-dot menu */
+const menuBtn = $('#menu-btn'), menu = $('#menu');
+function setMenu(open) {
+  if (!menu) return;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? (LANG === 'en' ? 'Close menu' : 'إغلاق القائمة') : (LANG === 'en' ? 'Menu' : 'القائمة'));
+  if (open) {
+    menu.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open')));
+    document.body.classList.add('locked');
+    lenis?.stop();
+    setTimeout(() => $('a', menu)?.focus({ preventScroll: true }), 300);
+  } else {
+    menu.classList.remove('open');
+    document.body.classList.remove('locked');
+    lenis?.start();
+    setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, reduce ? 0 : 700);
+  }
+}
+menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+// a section link closes the menu first, then the page scrolls or moves on as usual
+menu?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });

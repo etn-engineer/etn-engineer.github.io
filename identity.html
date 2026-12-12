@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="etn-repo" content="etn-engineer/etn-engineer.github.io">
+<meta name="etn-admin" content="8ccf9ff655e90e4b73d9ed1a08f7040acb9ddcb6dd1b6d0f23d7f4fe9c28bb2f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هوية ETN</title>
 <meta name="description" content="ETN — فريق برمجي من خمسة مهندسين. ويب · موبايل · ذكاء اصطناعي · أنظمة مدمجة. أعلى من النسر">
@@ -32,23 +34,33 @@
 <div id="progress" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
+  <div class="nav-start">
+  <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu" data-hover><i></i><i></i><i></i></button>
   <a class="brand" id="brand" href="index.html#hero" aria-label="ETN">
     <svg viewBox="0 0 309.8 144"><g transform="translate(24 24)"><rect width="96" height="96" rx="22" fill="#2A3BA8"/><path d="M26 72 L48 32 L70 72" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="15" r="6" fill="#E8B04A"/><g transform="translate(124 22) scale(0.65)"><path d="M48 8 H8 V72 H48 M8 40 H40 M80 8 H128 M104 8 V72 M160 72 V8 L204 72 V8" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
   </a>
-  <ul>
-    <li><a href="index.html#about" data-hover>من نحن</a></li>
-    <li><a href="index.html#story" data-hover>الحكاية</a></li>
-    <li><a href="identity.html" class="on" aria-current="page" data-hover>الهوية</a></li>
-    <li><a href="index.html#build" data-hover>ماذا نبني</a></li>
-    <li><a href="index.html#projects" data-hover>المشاريع</a></li>
-    <li><a href="index.html#research" data-hover>البحوث</a></li>
-    <li><a href="index.html#team" data-hover>الفريق</a></li>
-  </ul>
+  </div>
   <div class="nav-end">
     <button class="lang-btn" id="lang-toggle" type="button" data-hover aria-label="Switch to English" lang="en">EN</button>
     <a class="cta" href="index.html#contact" data-hover>CONTACT ↗</a>
   </div>
 </header>
+<div class="menu" id="menu" hidden data-lenis-prevent>
+  <nav aria-label="أقسام الموقع">
+    <ol>
+      <li><a href="index.html#about"><span class="mono">01</span><b>من نحن</b><em class="en">About</em></a></li>
+      <li><a href="index.html#story"><span class="mono">02</span><b>الحكاية</b><em class="en">The story</em></a></li>
+      <li><a href="identity.html"><span class="mono">03</span><b>الهوية</b><em class="en">Identity</em></a></li>
+      <li><a href="index.html#build"><span class="mono">04</span><b>ماذا نبني</b><em class="en">What we build</em></a></li>
+      <li><a href="index.html#projects"><span class="mono">05</span><b>مشاريعنا</b><em class="en">Projects</em></a></li>
+      <li><a href="index.html#research"><span class="mono">06</span><b>البحوث</b><em class="en">Research</em></a></li>
+      <li><a href="index.html#team"><span class="mono">07</span><b>الفريق</b><em class="en">Team</em></a></li>
+      <li><a href="index.html#contact"><span class="mono">08</span><b>تواصل</b><em class="en">Contact</em></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot"><span class="en">Rise above</span><span>أعلى من النسر</span></div>
+</div>
+
 
 <main>
 <section id="identity-hero">
